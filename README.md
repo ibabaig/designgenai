@@ -13,7 +13,7 @@ database:
 
 | App | Repo | For |
 | --- | --- | --- |
-| **The museum** (this one) | `ibabaig/modagallery` | Visitors and members |
+| **The museum** (this one) | `ibabaig/designgenai` | Visitors and members |
 | The admin area | [`ibabaig/adminmoda`](https://github.com/ibabaig/adminmoda) | Superadmins: data, media, settings |
 | The prompt chain tool | [`ibabaig/promptmoda`](https://github.com/ibabaig/promptmoda) | Superadmins: building and testing prompts |
 
