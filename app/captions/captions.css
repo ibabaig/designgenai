@@ -1,0 +1,282 @@
+/* THE CAPTION ROOM. Same paper, ink and signal as the rest of the museum,
+   Bodoni Moda for the work, Space Mono for everything around it. Text here
+   runs a step larger than the galleries' labels: this room is read, then
+   answered, so the scale's wording has to be easy to take in at a glance. */
+
+.caption-room-page .museum-header {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+.caption-room-hint {
+  color: var(--muted-ink);
+}
+
+.caption-room {
+  max-width: 1120px !important;
+  margin: 0 auto;
+}
+
+/* ---- progress ------------------------------------------------------ */
+.caption-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.caption-progress-bar {
+  flex-basis: 100%;
+  height: 3px;
+  background: #d8dad4;
+}
+.caption-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transition: width 0.3s ease;
+}
+
+/* ---- stage --------------------------------------------------------- */
+.caption-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.caption-plate {
+  margin: 0;
+  padding: clamp(0.8rem, 2vw, 1.4rem);
+  border: 1px solid var(--ink);
+  background: #e7e0d4;
+  box-shadow: 8px 9px 0 var(--ink);
+}
+.caption-plate img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  background: var(--paper);
+}
+.caption-plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.caption-plate figcaption span {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--ink);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.caption-card {
+  display: grid;
+  gap: 1.2rem;
+}
+.caption-text {
+  margin: 0;
+  font: 400 clamp(1.7rem, 3.4vw, 2.9rem) / 1.14 "Bodoni Moda", serif;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+/* ---- the scale ----------------------------------------------------- */
+.caption-scale {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.caption-scale legend {
+  margin-bottom: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.caption-scale button {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.2rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.76rem/1.25 "Space Mono", monospace;
+  text-align: left;
+  cursor: pointer;
+}
+.caption-scale button:hover:not(:disabled),
+.caption-scale button:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.caption-scale button.is-chosen {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--paper);
+}
+.caption-scale button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.caption-scale kbd {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  font: 700 0.7rem "Space Mono", monospace;
+}
+
+.caption-signin,
+.verdict-note {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.7;
+  color: var(--muted-ink);
+}
+.caption-signin a {
+  color: var(--ink);
+}
+.caption-card [role="alert"] {
+  margin: 0;
+  color: var(--signal);
+  font-size: 0.74rem;
+}
+
+/* ---- the reveal ---------------------------------------------------- */
+.verdict {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: #d8dad4;
+}
+.verdict-headline {
+  margin: 0;
+  font: 400 clamp(1.15rem, 2vw, 1.45rem) / 1.3 "Bodoni Moda", serif;
+}
+.verdict-bars {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+}
+.verdict-bars caption {
+  padding-bottom: 0.45rem;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.verdict-bars th {
+  width: 9.5rem;
+  padding: 0.2rem 0.6rem 0.2rem 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.verdict-track {
+  display: block;
+  height: 0.65rem;
+  background: var(--paper);
+}
+.verdict-track > span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.verdict-pct {
+  width: 3rem;
+  padding-left: 0.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.verdict-bars tr.is-mine th,
+.verdict-bars tr.is-mine .verdict-pct {
+  color: var(--signal);
+  font-weight: 700;
+}
+.verdict-bars tr.is-mine .verdict-track > span {
+  background: var(--signal);
+}
+
+/* ---- navigation ---------------------------------------------------- */
+.caption-peek,
+.caption-nav button,
+.caption-nav a {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.72rem "Space Mono", monospace;
+  text-decoration: none;
+  cursor: pointer;
+}
+.caption-peek {
+  justify-self: start;
+}
+.caption-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.caption-nav .caption-next {
+  background: var(--ink);
+  color: var(--paper);
+}
+.caption-nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.caption-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- done ---------------------------------------------------------- */
+.caption-done {
+  max-width: 790px !important;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--ink);
+  background: #e7e0d4;
+  box-shadow: 8px 9px 0 var(--ink);
+}
+.caption-done p {
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 860px) {
+  .caption-stage {
+    grid-template-columns: 1fr;
+  }
+  .caption-plate {
+    box-shadow: 5px 6px 0 var(--ink);
+  }
+  .caption-plate img {
+    max-height: 48vh;
+  }
+}
+@media (max-width: 480px) {
+  .caption-scale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .verdict-bars th {
+    width: 7.5rem;
+    white-space: normal;
+  }
+}

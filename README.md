@@ -50,6 +50,7 @@ Google Gemini and Vercel.
 | --- | --- | --- |
 | `/` **Hello** | The landing exhibition, *HELLO, WORLD.* | Anyone |
 | `/gallery` **Today** | Today's wing, its subject and all four departments | Anyone |
+| `/captions` **Captions** | The Caption Room: rate the Humor Project study's captions, then see what the class and members said | Looking and the class verdict: anyone. Rating: members |
 | `/gallery/[department]` | Read today's works, vote, commission, reword, withdraw | Reading: anyone. Acting: members |
 | `/permanent` **Collection** | Every acquired work, by department, with credit lines | Anyone |
 | `/archive` **Archive** | Each day's result per department, including empty days | Anyone |
@@ -92,6 +93,50 @@ on the wall.
 The database enforces all of this as well as the page (migration 012): an
 update policy, plus a trigger that lets members change the wording and
 nothing else, applies the same limits, and keeps the original.
+
+### The Caption Room (new)
+
+`/captions` brings the course's Humor Project study into the museum. For a
+year Columbia students rated AI-written captions for a set of pictures; the
+museum keeps a slice of that archive (452 pictures, 6,200 captions, with
+the class's ratings) and puts ten pictures out every day.
+
+- **One caption at a time**, the way the study runs: look at the picture,
+  read the caption, rate it on the study's six-point scale (*Didn't get it*
+  to *Very funny*). Keys 1–6 rate, ← and → move.
+- **"The class said."** After you rate, the room shows how the class rated
+  the same caption, with your answer highlighted, and the museum members'
+  verdict once at least three members have rated it.
+- **Same room for everyone each day.** The pictures change at midnight
+  (New York time), chosen by a hash of the date, so members can compare
+  notes. Only captions the class actually rated are shown.
+- **Visitors** can walk the room and open the class verdict; rating needs a
+  member account. Members can change their rating; nobody can delete one.
+- **What is recorded:** the rating, how long it took, and whether it came
+  from a button or the keyboard, mirroring the study's own vote events.
+
+**Where the data comes from.** `scripts/build-caption-archive.mjs` reads the
+course's teaching snapshot (`03-data.sql`) and keeps public pictures with
+public captions. It drops refusal text from image descriptions, hides
+captions that match a short list of offensive patterns (`is_hidden`,
+superadmins can still see them), and replaces flavor names that contain
+people's names with `flavor-<id>`. The extract is written to
+`sql_supabase/data/`, which is git-ignored: the teaching data is not
+committed to this public repository. `scripts/load-caption-archive.mjs`
+upserts it with the service-role key.
+
+```bash
+node scripts/build-caption-archive.mjs path/to/03-data.sql
+node --env-file=.env.local scripts/load-caption-archive.mjs
+```
+
+**Database (migration 014).** Four read-only archive tables
+(`archive_images`, `archive_captions`, `archive_flavors`,
+`archive_categories`), `caption_ballots` for members' ratings (own rows
+only, visible captions only, values 1–6, one per member per caption), and
+two functions: `caption_room_day(date)` picks the day's room, and
+`caption_room_tallies(ids)` returns member counts only for captions with
+three or more ratings, so a lone member's rating is never exposed.
 
 ---
 

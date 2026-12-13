@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 //
 // It reuses the landing page's own .site-header / .top-tabs /
 // .header-center / .header-account classes. Signing in must not change
-// what the chrome looks like: the same six tabs are present either way,
+// what the chrome looks like: the same seven tabs are present either way,
 // and only the slot on the far right swaps.
 //
 // WHY THE ACCOUNT SLOT IS DELIBERATELY SHORT
@@ -30,6 +30,7 @@ import { usePathname } from "next/navigation";
 const ROOMS = [
   { href: "/", label: "Hello" },
   { href: "/gallery", label: "Today" },
+  { href: "/captions", label: "Captions" },
   { href: "/permanent", label: "Collection" },
   { href: "/archive", label: "Archive" },
   { href: "/cafe", label: "Café" },

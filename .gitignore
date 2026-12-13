@@ -114,3 +114,6 @@ client/public/__manus__/version.json
 .project-config.json
 .vercel
 .env*
+
+# Teaching-data extracts (regenerate with scripts/build-caption-archive.mjs)
+sql_supabase/data/
